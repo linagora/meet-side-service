@@ -22,7 +22,7 @@ describe('topology', () => {
     expect(bindingsFor(undefined)).toEqual([
       { exchange: 'settings', routingKey: 'user.settings.updated' },
     ]);
-    expect(bindingsFor(createFakeLinto())).toHaveLength(6);
+    expect(bindingsFor(createFakeLinto())).toHaveLength(7);
   });
 
   it('dead letters an entitlement event that arrives while entitlements are off', async () => {

@@ -9,6 +9,8 @@ export const subscriptionChangedSchema = z.object({
   features: planFeatures,
 });
 
+export const subscriptionOverrideRemovedSchema = z.object({ internalEmail: z.string().email() });
+
 export const domainSubscriptionChangedSchema = z.object({
   domain: z.string().min(1),
   features: planFeatures,

@@ -31,6 +31,7 @@ A user who has never signed in to Meet has no row, so the change is not kept. Me
 Bound only while `ENTITLEMENTS_ENABLED=true`. Each one leads to one LinTO Studio call, see [product](product.md#linto-studio).
 
 - `billing` / `subscription.changed`: reads `twakeId`, `internalEmail` and `features.meet`. Sets the user's entitlements to `features.meet`, or to none when it is absent.
+- `billing` / `subscription.override.removed`: reads `internalEmail`. Deletes the user's entitlements, so the domain's apply again.
 - `billing` / `domain.subscription.changed`: reads `domain` and `features.meet`. Sets the domain's entitlements the same way.
 - `b2b` / `domain.user.deleted`: reads `internalEmail`. Deletes the user's entitlements.
 - `auth` / `user.deleted`: reads `internalEmail`. Deletes the user's entitlements.

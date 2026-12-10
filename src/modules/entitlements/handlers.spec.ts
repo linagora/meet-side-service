@@ -34,9 +34,10 @@ const run = (
 const meet = { transcription: { live: true, async: true }, recording: true };
 
 describe('entitlement bindings', () => {
-  it('binds the five events on their exchanges', () => {
+  it('binds the six events on their exchanges', () => {
     expect(entitlementBindings.map((b) => `${b.exchange}/${b.routingKey}`)).toEqual([
       'billing/subscription.changed',
+      'billing/subscription.override.removed',
       'billing/domain.subscription.changed',
       'b2b/domain.user.deleted',
       'auth/user.deleted',
@@ -84,6 +85,20 @@ describe('entitlement bindings', () => {
     );
     await result;
     expect(linto.domains.get('acme.com')).toEqual({ features: meet, updatedAt: publishedIso });
+  });
+
+  it('subscription.override.removed DELETEs the user, leaving the domain', async () => {
+    const linto = createFakeLinto();
+    await linto.putUser('jdoe@acme.com', { features: meet, updatedAt: publishedIso });
+    await linto.putDomain('acme.com', { features: {}, updatedAt: publishedIso });
+    const { result } = run(
+      'subscription.override.removed',
+      { twakeId: 'jdoe', internalEmail: 'jdoe@acme.com', domain: 'acme.com' },
+      linto,
+    );
+    expect(await result).toBe('applied');
+    expect(linto.users.has('jdoe@acme.com')).toBe(false);
+    expect(linto.domains.has('acme.com')).toBe(true);
   });
 
   it('domain.user.deleted DELETEs the internal email', async () => {
