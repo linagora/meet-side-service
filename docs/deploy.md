@@ -103,6 +103,8 @@ With `SENTRY_DSN` set, every `error` and `fatal` line becomes a Sentry event, ta
 
 Run one replica while entitlements are on, and stop the old process before starting the new one on an upgrade. A LinTO `DELETE` carries no `updatedAt`, so two consumers could apply a delete and a plan change for the same user in the wrong order. Settings alone can run on several replicas. A short downtime loses nothing: events wait in the queue.
 
+The same goes for replaying the dead letter queue. Do not replay a `subscription.changed` or a `subscription.override.removed` for a user who had a later one of the two: an old `subscription.changed` puts back an override that was removed, and an old `subscription.override.removed` drops a newer override. Drop the older message instead.
+
 ## Turning entitlements on or off
 
 - While they are off, the entitlement events are not bound, so plan changes and deletions in that window never reach LinTO. Turning them on does not catch up: an existing subscriber only gets entitlements on their next plan change.

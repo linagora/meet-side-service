@@ -9,6 +9,7 @@ import {
   domainSubscriptionChangedSchema,
   domainUserDeletedSchema,
   subscriptionChangedSchema,
+  subscriptionOverrideRemovedSchema,
   userDeletedSchema,
 } from './schema.js';
 
@@ -35,6 +36,15 @@ export const entitlementBindings: EntitlementBinding[] = [
         features: m.features.meet ?? {},
         updatedAt,
       }),
+    subjectOf: (m) => m.internalEmail,
+  }),
+  // The member is back on their organization's plan: without their own
+  // entitlement, LinTO applies the domain's.
+  binding({
+    exchange: 'billing',
+    routingKey: 'subscription.override.removed',
+    schema: subscriptionOverrideRemovedSchema,
+    apply: (m, linto) => linto.deleteUser(m.internalEmail),
     subjectOf: (m) => m.internalEmail,
   }),
   binding({
