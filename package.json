@@ -46,5 +46,10 @@
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^5.0.2"
+  },
+  "overrides": {
+    "archiver-utils": {
+      "glob": "^15.0.3"
+    }
   }
 }
