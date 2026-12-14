@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- `billing` / `subscription.override.removed` deletes the user's LinTO entitlement, so the user falls back to their domain's. Do not replay an older `subscription.changed` or `subscription.override.removed` from the dead letter queue over a newer one: a LinTO delete carries no `updatedAt`
+- Logs are written by `@linagora/twake-node-telemetry`: same format, with `authorization`, `cookie`, `access_token`, `openid_token`, `password` and `email` values masked
+- Sentry starts through `@linagora/twake-node-telemetry` and sends no request data. Lines below `error` stay out of Sentry. With `SENTRY_DSN` set, an unhandled rejection is reported and exits with code 1 without a graceful shutdown
+- zod 4, and npm audit fixes for fastify, fast-uri, vitest and undici
+
 ## 0.3.0
 
 - Individual account deletions come from `auth` / `user.deleted` (queue `meet.user.deleted`), keyed by `internalEmail`, instead of `auth` / `user.deletion.requested`
